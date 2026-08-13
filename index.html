@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Programación 1</title>
+<style>
+  :root{
+    --ink:#132a3d;
+    --teal:#0f7c73;
+    --teal-dark:#0a5951;
+    --teal-light:#e7f4f2;
+    --amber:#c97a1a;
+    --amber-light:#fbeed9;
+    --line:#d7e3e0;
+    --muted:#5c6b70;
+    --white:#ffffff;
+    --code-bg:#0f2a2e;
+    --code-text:#e8f3f1;
+    --code-kw:#7fd9c9;
+    --code-cm:#7c99a6;
+    --code-str:#f2c078;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Arial, Helvetica, sans-serif;
+    background:var(--white);
+    color:var(--ink);
+    line-height:1.65;
+  }
+  a{color:var(--teal); text-decoration:none;}
+
+  header.portada{
+    background:linear-gradient(135deg, var(--teal-dark), var(--teal));
+    color:var(--white);
+    padding:40px 24px;
+    text-align:center;
+  }
+  header.portada .curso{
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--amber-light);
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+  header.portada h1{
+    font-size:clamp(26px, 4vw, 38px);
+    margin-bottom:12px;
+  }
+  header.portada .tutor{
+    font-size:15px;
+    opacity:.9;
+  }
+  header.portada .tutor b{color:var(--amber-light);}
+
+  .wrap{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    max-width:1250px;
+    margin:0 auto;
+  }
+  @media (max-width: 880px){
+    .wrap{grid-template-columns:1fr;}
+    .sidebar{position:relative; height:auto; top:0; border-right:none; border-bottom:1px solid var(--line);}
+  }
+
+  .sidebar{
+    position:sticky; top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    background:var(--white);
+    border-right:1px solid var(--line);
+    padding:26px 0 40px;
+  }
+  .sidebar h2{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--muted);
+    padding:0 22px 10px;
+  }
+  .sidebar-group-label{
+    font-size:11px;
+    color:var(--teal);
+    font-weight:bold;
+    padding:14px 22px 6px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .nav-link{
+    display:block;
+    padding:7px 22px 7px 26px;
+    font-size:14px;
+    color:var(--muted);
+    border-left:3px solid transparent;
+  }
+  .nav-link:hover{color:var(--teal); background:var(--teal-light);}
+  .nav-link.active{
+    color:var(--teal-dark);
+    font-weight:bold;
+    border-left-color:var(--teal);
+    background:var(--teal-light);
+  }
+
+  main{padding:34px 40px 100px; min-width:0;}
+
+  .intro{
+    padding-bottom:26px;
+    margin-bottom:30px;
+    border-bottom:1px solid var(--line);
+  }
+  .intro p{color:var(--muted); max-width:720px; font-size:15px;}
+
+  section.topic{
+    margin-bottom:50px;
+    scroll-margin-top:20px;
+  }
+  .topic-head{
+    display:flex; align-items:baseline; gap:10px;
+    margin-bottom:10px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--teal);
+  }
+  .topic-num{
+    font-size:14px;
+    color:var(--teal);
+    font-weight:bold;
+  }
+  .topic-head h3{
+    font-size:22px;
+    color:var(--teal-dark);
+  }
+
+  .cuando{
+    background:var(--teal-light);
+    border-left:4px solid var(--teal);
+    padding:14px 18px;
+    border-radius:4px;
+    margin:14px 0 18px;
+  }
+  .cuando .label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--teal-dark);
+    font-weight:bold;
+    margin-bottom:5px;
+  }
+  .cuando p{font-size:15px; color:var(--ink);}
+
+  .defbox{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:18px 20px;
+    margin-top:8px;
+  }
+  .defbox p{font-size:15px; margin-bottom:10px;}
+  .defbox p:last-child{margin-bottom:0;}
+  .defbox b{color:var(--teal-dark);}
+
+  .codeblock{
+    background:var(--code-bg);
+    border-radius:6px;
+    overflow:hidden;
+    margin:16px 0;
+  }
+  .codeblock .cb-head{
+    padding:8px 14px;
+    background:#0a1f22;
+    font-size:12px;
+    color:var(--code-str);
+    font-weight:bold;
+  }
+  .codeblock pre{
+    padding:15px 18px;
+    overflow-x:auto;
+    font-family:"Consolas", "Courier New", Courier, monospace;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--code-text);
+  }
+  .codeblock code{white-space:pre;}
+  .kw{color:var(--code-kw); font-weight:bold;}
+  .cm{color:var(--code-cm); font-style:italic;}
+  .str{color:var(--code-str);}
+
+  .comando{
+    background:#0f2a2e;
+    color:var(--code-text);
+    font-family:"Consolas", "Courier New", Courier, monospace;
+    font-size:13.5px;
+    padding:10px 14px;
+    border-radius:5px;
+    display:inline-block;
+    margin:6px 0;
+  }
+
+  .notas{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:12px;
+    margin-top:16px;
+  }
+  .nota{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:13px 15px;
+  }
+  .nota .h{
+    font-size:12px;
+    color:var(--teal);
+    font-weight:bold;
+    margin-bottom:5px;
+    text-transform:uppercase;
+  }
+  .nota p{font-size:13.5px; color:var(--muted);}
+
+  .funcion-tabla{
+    width:100%;
+    border-collapse:collapse;
+    margin:16px 0;
+    font-size:14px;
+  }
+  .funcion-tabla th{
+    background:var(--teal);
+    color:var(--white);
+    text-align:left;
+    padding:9px 12px;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+  }
+  .funcion-tabla td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .funcion-tabla tr:nth-child(even) td{background:var(--teal-light);}
+  .funcion-tabla code{
+    background:#eef2f2;
+    padding:1px 6px;
+    border-radius:3px;
+    font-family:"Consolas", monospace;
+    color:var(--teal-dark);
+  }
+
+  .paso{
+    display:flex;
+    gap:16px;
+    margin:18px 0;
+    padding-bottom:18px;
+    border-bottom:1px dashed var(--line);
+  }
+  .paso:last-child{border-bottom:none;}
+  .paso-num{
+    flex:0 0 34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--amber);
+    color:var(--white);
+    font-weight:bold;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+  }
+  .paso-body h4{
+    font-size:15.5px;
+    color:var(--teal-dark);
+    margin-bottom:6px;
+  }
+  .paso-body p{font-size:14.5px; color:var(--ink); margin-bottom:8px;}
+
+  .subgrupo{
+    margin:26px 0 14px;
+    padding:10px 16px;
+    background:var(--amber-light);
+    border-left:4px solid var(--amber);
+    border-radius:4px;
+    font-weight:bold;
+    color:#7a4c0f;
+    font-size:14.5px;
+  }
+
+  .aviso{
+    background:#fdecec;
+    border-left:4px solid #c0392b;
+    padding:12px 16px;
+    border-radius:4px;
+    margin:14px 0;
+    font-size:14px;
+    color:#7a2118;
+  }
+  .aviso b{color:#c0392b;}
+
+  .nivel-label{
+    font-size:13px;
+    font-weight:bold;
+    color:var(--white);
+    background:var(--teal);
+    display:inline-block;
+    padding:5px 14px;
+    border-radius:4px;
+    margin:22px 0 12px;
+  }
+  .ejercicios{
+    list-style:none;
+    counter-reset:ej;
+  }
+  .ejercicio{
+    counter-increment:ej;
+    display:flex;
+    gap:14px;
+    padding:13px 4px;
+    border-bottom:1px solid var(--line);
+    font-size:14.5px;
+  }
+  .ejercicio::before{
+    content: counter(ej);
+    flex:0 0 30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--teal-light);
+    border:1px solid var(--line);
+    color:var(--teal-dark);
+    font-weight:bold;
+    font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ejercicio span{padding-top:4px;}
+  .etiqueta{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:bold;
+    text-transform:uppercase;
+    background:var(--teal-light);
+    color:var(--teal-dark);
+    padding:2px 7px;
+    border-radius:3px;
+    margin-left:8px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 20px 60px;
+    color:var(--muted);
+    font-size:13px;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="curso"> Programación 1</div>
+  <h1>Guía de referencia para la tutoría</h1>
+  <div class="tutor">Tutor: <b>Anddy Prendas Matarrita</b></div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <h2>Contenido</h2>
+    <div class="sidebar-group-label">Conceptos previos</div>
+    <a class="nav-link" href="#libreria">Qué es una librería</a>
+
+    <div class="sidebar-group-label">Clase string</div>
+    <a class="nav-link" href="#string-funciones">Funciones de string</a>
+    <a class="nav-link" href="#string-comparar">Comparar strings</a>
+    <a class="nav-link" href="#string-mayus">toupper / tolower</a>
+    <a class="nav-link" href="#string-getline">getline y cin.ignore</a>
+    <a class="nav-link" href="#string-conversiones">Conversiones de tipos</a>
+
+    <div class="sidebar-group-label">Control de versiones</div>
+    <a class="nav-link" href="#git-crear">Crear el repositorio</a>
+    <a class="nav-link" href="#git-equipo">Trabajar en equipo</a>
+
+    <div class="sidebar-group-label">Estructuras de datos</div>
+    <a class="nav-link" href="#arreglos">Arreglos (1D)</a>
+    <a class="nav-link" href="#matrices">Matrices (2D)</a>
+
+    <div class="sidebar-group-label">Manejo de errores</div>
+    <a class="nav-link" href="#excepciones">Excepciones</a>
+
+    <div class="sidebar-group-label">Memoria</div>
+    <a class="nav-link" href="#punteros">Punteros</a>
+
+    <div class="sidebar-group-label">Práctica</div>
+    <a class="nav-link" href="#ejercicios">25 ejercicios</a>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <p>Guía de apoyo para la tutoría de Programación 1. Cada tema explica primero la idea general, luego la sintaxis exacta con ejemplos, y al final se incluyen 25 ejercicios de práctica combinando todo lo visto, ordenados de más sencillos a más complejos.</p>
+    </div>
+
+    <!-- LIBRERIA -->
+    <section class="topic" id="libreria">
+      <div class="topic-head"><span class="topic-num">01</span><h3>Qué es una librería</h3></div>
+      <div class="defbox">
+        <p>En programación, una <b>librería</b> (o <i>biblioteca</i>, del inglés <i>library</i>) es un conjunto de código ya escrito y probado por otras personas, que agrupa funciones, clases y herramientas listas para usar, sin que tengas que programarlas desde cero.</p>
+        <p>En C++, para poder usar una librería primero hay que <b>incluirla</b> al inicio del archivo con <code>#include</code>. Esto le dice al compilador "voy a usar herramientas que están definidas en este otro archivo".</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">librerías más usadas en Programación 1</div>
+        <pre><code><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>  <span class="cm">// cout, cin, endl</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>    <span class="cm">// la clase string y sus funciones</span>
+<span class="kw">#include</span> <span class="str">&lt;cmath&gt;</span>     <span class="cm">// funciones matemáticas: sqrt, pow, abs...</span>
+<span class="kw">#include</span> <span class="str">&lt;stdexcept&gt;</span> <span class="cm">// excepciones: out_of_range, invalid_argument...</span>
+<span class="kw">using namespace</span> std;</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">estándar</div><p>Las librerías del propio C++ se incluyen entre &lt; &gt; (ej: &lt;iostream&gt;).</p></div>
+        <div class="nota"><div class="h">propias</div><p>Un archivo .h que tú mismo creaste se incluye entre comillas: "miArchivo.h".</p></div>
+        <div class="nota"><div class="h">namespace std</div><p>Evita tener que escribir std::cout, std::string, etc. cada vez.</p></div>
+      </div>
+    </section>
+
+    <!-- STRING FUNCIONES -->
+    <section class="topic" id="string-funciones">
+      <div class="topic-head"><span class="topic-num">02</span><h3>Clase string y sus funciones</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarla cuando...</div>
+        <p>Necesitas guardar y manipular <b>texto</b>: nombres, palabras, frases, y además necesitas revisar su contenido, tamaño o buscar partes de él.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">declaración</div>
+        <pre><code><span class="kw">string</span> nombre = <span class="str">"Andy Prendas"</span>;</code></pre>
+      </div>
+      <table class="funcion-tabla">
+        <tr><th>Función</th><th>Qué hace</th><th>Ejemplo</th></tr>
+        <tr><td><code>.length()</code></td><td>Devuelve la cantidad de caracteres del string.</td><td><code>nombre.length()</code> → 12</td></tr>
+        <tr><td><code>.at(i)</code></td><td>Devuelve el carácter en la posición i (empieza en 0). Lanza <code>out_of_range</code> si i no existe.</td><td><code>nombre.at(0)</code> → 'A'</td></tr>
+        <tr><td><code>.empty()</code></td><td>Devuelve true si el string no tiene caracteres.</td><td><code>nombre.empty()</code> → false</td></tr>
+        <tr><td><code>.find(txt)</code></td><td>Busca txt dentro del string y devuelve la posición donde empieza, o <code>string::npos</code> si no lo encuentra.</td><td><code>nombre.find("Prendas")</code> → 5</td></tr>
+        <tr><td><code>.substr(pos, cant)</code></td><td>Devuelve un pedazo del string, empezando en pos y tomando cant caracteres.</td><td><code>nombre.substr(0, 4)</code> → "Andy"</td></tr>
+      </table>
+      <div class="codeblock">
+        <div class="cb-head">ejemplo combinado</div>
+        <pre><code><span class="kw">string</span> correo = <span class="str">"aprendas@estudiantec.cr"</span>;
+
+<span class="kw">if</span> (!correo.empty()) {
+    <span class="kw">int</span> pos = correo.find(<span class="str">"@"</span>);
+    <span class="kw">if</span> (pos != <span class="kw">string</span>::npos) {
+        <span class="kw">string</span> usuario = correo.substr(0, pos);
+        cout << <span class="str">"Usuario: "</span> << usuario << endl;
+        cout << <span class="str">"Cantidad de caracteres: "</span> << correo.length() << endl;
+        cout << <span class="str">"Primer letra: "</span> << correo.at(0) << endl;
+    }
+}</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">at vs []</div><p>corre.at(i) valida el rango y lanza excepción; corre[i] no valida, es más rápido pero más riesgoso.</p></div>
+        <div class="nota"><div class="h">npos</div><p>Es el valor que devuelve find() cuando NO encontró lo que buscabas.</p></div>
+      </div>
+    </section>
+
+    <!-- COMPARAR -->
+    <section class="topic" id="string-comparar">
+      <div class="topic-head"><span class="topic-num">03</span><h3>Comparaciones entre strings</h3></div>
+      <div class="defbox">
+        <p>Los strings se pueden comparar directamente con <b>==</b>, <b>!=</b>, <b>&lt;</b>, <b>&gt;</b>, <b>&lt;=</b>, <b>&gt;=</b>, igual que si fueran números. La comparación se hace <b>letra por letra</b>, según el orden alfabético (técnicamente, el valor ASCII de cada carácter).</p>
+        <p>Importante: en C++ las mayúsculas valen menos que las minúsculas en ASCII, así que <code>"Zapato" &lt; "manzana"</code> da <b>true</b>, porque 'Z' (90) tiene un valor ASCII menor que 'm' (109).</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">ejemplo</div>
+        <pre><code><span class="kw">string</span> clave = <span class="str">"1234"</span>;
+<span class="kw">string</span> ingresada;
+cout << <span class="str">"Ingrese la clave: "</span>;
+cin >> ingresada;
+
+<span class="kw">if</span> (ingresada == clave) {
+    cout << <span class="str">"Acceso correcto"</span>;
+} <span class="kw">else</span> {
+    cout << <span class="str">"Clave incorrecta"</span>;
+}
+
+<span class="kw">string</span> a = <span class="str">"ana"</span>, b = <span class="str">"beto"</span>;
+<span class="kw">if</span> (a < b) {
+    cout << a << <span class="str">" va antes que "</span> << b;
+}</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">== y !=</div><p>Comparan si el contenido es exactamente igual (o diferente), letra por letra.</p></div>
+        <div class="nota"><div class="h">&lt; y &gt;</div><p>Comparan orden alfabético/ASCII; útil para ordenar palabras.</p></div>
+      </div>
+    </section>
+
+    <!-- TOUPPER / TOLOWER -->
+    <section class="topic" id="string-mayus">
+      <div class="topic-head"><span class="topic-num">04</span><h3>toupper y tolower</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarlas cuando...</div>
+        <p>Necesitas comparar texto <b>sin importar si está en mayúsculas o minúsculas</b>, o transformar todo un string a un mismo formato.</p>
+      </div>
+      <div class="defbox">
+        <p><code>toupper(c)</code> y <code>tolower(c)</code> vienen de la librería <b>&lt;cctype&gt;</b> y trabajan sobre <b>un solo carácter</b> (char), no sobre el string completo. Para transformar todo un string hay que recorrerlo carácter por carácter con un ciclo.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">convertir un string completo a mayúsculas</div>
+        <pre><code><span class="kw">#include</span> <span class="str">&lt;cctype&gt;</span>
+
+<span class="kw">string</span> palabra = <span class="str">"Hola Mundo"</span>;
+
+<span class="kw">for</span> (<span class="kw">int</span> i = 0; i < palabra.length(); i++) {
+    palabra[i] = toupper(palabra[i]);
+}
+
+cout << palabra; <span class="cm">// HOLA MUNDO</span></code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">un char a la vez</div><p>toupper/tolower reciben y devuelven un solo char, por eso se usan dentro de un ciclo.</p></div>
+        <div class="nota"><div class="h">uso típico</div><p>Comparar respuestas de usuario ("SI"/"si"/"Si") convirtiendo ambos strings al mismo caso antes de comparar.</p></div>
+      </div>
+    </section>
+
+    <!-- GETLINE -->
+    <section class="topic" id="string-getline">
+      <div class="topic-head"><span class="topic-num">05</span><h3>getline y su integración con cin</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarlo cuando...</div>
+        <p>Necesitas leer una <b>línea completa de texto</b>, incluyendo espacios (por ejemplo, un nombre completo o una dirección), porque <code>cin >></code> normal se detiene en el primer espacio.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">estructura: getline(cin, variable);</div>
+        <pre><code><span class="kw">string</span> nombreCompleto;
+cout << <span class="str">"Ingrese su nombre completo: "</span>;
+getline(cin, nombreCompleto);
+cout << <span class="str">"Hola, "</span> << nombreCompleto;</code></pre>
+      </div>
+      <div class="aviso">
+        <b>Cuidado con mezclar cin >> y getline():</b> cuando usas <code>cin >> variable</code>, el Enter que presiona el usuario se queda guardado en el buffer. Si después llamas a <code>getline()</code>, esta va a leer ese Enter "vacío" y no va a esperar a que el usuario escriba nada.
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">solución: cin.ignore(10000, '\n');</div>
+        <pre><code><span class="kw">int</span> edad;
+<span class="kw">string</span> nombre;
+
+cout << <span class="str">"Ingrese su edad: "</span>;
+cin >> edad;
+
+cin.ignore(10000, <span class="str">'\n'</span>); <span class="cm">// limpia el Enter que quedó pendiente</span>
+
+cout << <span class="str">"Ingrese su nombre completo: "</span>;
+getline(cin, nombre);
+
+cout << nombre << <span class="str">" tiene "</span> << edad << <span class="str">" años"</span>;</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">10000</div><p>Es la cantidad máxima de caracteres que va a "botar" del buffer (un número grande de sobra).</p></div>
+        <div class="nota"><div class="h">'\n'</div><p>Le dice que se detenga apenas encuentre un salto de línea; es lo que realmente limpia.</p></div>
+        <div class="nota"><div class="h">regla práctica</div><p>Siempre que uses cin >> justo antes de un getline(), coloca cin.ignore(10000, '\n') entre los dos.</p></div>
+      </div>
+    </section>
+
+    <!-- CONVERSIONES -->
+    <section class="topic" id="string-conversiones">
+      <div class="topic-head"><span class="topic-num">06</span><h3>Conversiones entre tipos</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarlas cuando...</div>
+        <p>Tienes un dato en un tipo (por ejemplo, un número guardado como texto) y necesitas usarlo como otro tipo para poder operar con él, o mostrarlo.</p>
+      </div>
+      <table class="funcion-tabla">
+        <tr><th>Función</th><th>Convierte</th><th>Ejemplo</th></tr>
+        <tr><td><code>to_string(valor)</code></td><td>número → string</td><td><code>to_string(25)</code> → "25"</td></tr>
+        <tr><td><code>stoi(texto)</code></td><td>string → int</td><td><code>stoi("25")</code> → 25</td></tr>
+        <tr><td><code>stol(texto)</code></td><td>string → long</td><td><code>stol("1500000")</code> → 1500000</td></tr>
+        <tr><td><code>stof(texto)</code></td><td>string → float</td><td><code>stof("3.14")</code> → 3.14</td></tr>
+        <tr><td><code>stod(texto)</code></td><td>string → double</td><td><code>stod("3.14159")</code> → 3.14159</td></tr>
+      </table>
+      <div class="codeblock">
+        <div class="cb-head">ejemplo</div>
+        <pre><code><span class="kw">int</span> edad = 17;
+<span class="kw">string</span> mensaje = <span class="str">"Tienes "</span> + to_string(edad) + <span class="str">" años"</span>;
+cout << mensaje;
+
+<span class="kw">string</span> textoNota = <span class="str">"8.75"</span>;
+<span class="kw">float</span> nota = stof(textoNota);
+cout << <span class="str">"Nota + 1: "</span> << (nota + 1);</code></pre>
+      </div>
+      <div class="aviso">
+        Si el texto no se puede convertir (por ejemplo <code>stoi("hola")</code>), el programa lanza la excepción <b>invalid_argument</b>. Ver la sección de <a href="#excepciones">manejo de excepciones</a>.
+      </div>
+    </section>
+
+    <!-- GIT CREAR -->
+    <section class="topic" id="git-crear">
+      <div class="topic-head"><span class="topic-num">07</span><h3>Control de versiones: Git y GitHub</h3></div>
+      <div class="defbox">
+        <p><b>Git</b> es una herramienta que guarda el historial de cambios de tu proyecto en tu computadora (control de versiones local). <b>GitHub</b> es una página web donde se puede subir ese historial para respaldarlo y trabajar en equipo (control de versiones remoto).</p>
+      </div>
+
+      <div class="subgrupo">Paso a paso: crear el repositorio desde cero</div>
+
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-body">
+          <h4>Crear la carpeta del proyecto</h4>
+          <p>Crea una carpeta en tu computadora donde vas a guardar los archivos del proyecto (por ejemplo, en el Escritorio). Dentro de esa carpeta es donde va a vivir todo tu código.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-body">
+          <h4>Abrir Git Bash dentro de esa carpeta</h4>
+          <p>Entra a la carpeta, haz clic derecho dentro de ella (en un espacio vacío, no sobre un archivo) y selecciona <b>"Git Bash Here"</b>. Se va a abrir una terminal ya ubicada dentro de esa carpeta.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-body">
+          <h4><code class="comando">git init</code></h4>
+          <p>Convierte esa carpeta en un repositorio de Git, es decir, le dice a Git "empieza a llevar el historial de cambios aquí". Se crea una carpeta oculta <code>.git</code> que Git usa para guardar todo internamente. Solo se ejecuta <b>una vez</b> por proyecto.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div class="paso-body">
+          <h4>Crear el repositorio en GitHub</h4>
+          <p>Entra a github.com, inicia sesión, y da clic en el botón verde <b>"New repository"</b>. Ponle un nombre (en este caso, por ejemplo, <b>Tuto20262</b>), déjalo público o privado según prefieras, y dale <b>"Create repository"</b> <u>sin</u> marcar la opción de agregar README, para que quede vacío. GitHub te va a mostrar la URL del repositorio, algo como <code>https://github.com/Anddy-Prendas-Matarrita/Tuto20262.git</code>.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">5</div>
+        <div class="paso-body">
+          <h4><code class="comando">git remote add origin https://github.com/Anddy-Prendas-Matarrita/Tuto20262.git</code></h4>
+          <p>Conecta tu repositorio local (el de tu computadora) con el repositorio remoto que acabas de crear en GitHub. <b>origin</b> es simplemente el "apodo" que se le da a esa dirección remota, para no tener que escribir la URL completa cada vez. Se ejecuta una sola vez, justo después de crear el repo en GitHub.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">6</div>
+        <div class="paso-body">
+          <h4><code class="comando">git branch -M main</code></h4>
+          <p>Renombra la rama principal a <b>main</b> (es el nombre estándar que usa GitHub actualmente). Se ejecuta normalmente una sola vez, al inicio del proyecto.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">7</div>
+        <div class="paso-body">
+          <h4><code class="comando">git add .</code></h4>
+          <p>Le dice a Git que <b>prepare</b> (en inglés <i>stage</i>) todos los archivos de la carpeta actual para ser guardados en el próximo commit. El punto <code>.</code> significa "todos los archivos y carpetas de aquí". Se ejecuta cada vez que agregas o modificas archivos y quieres guardarlos.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">8</div>
+        <div class="paso-body">
+          <h4><code class="comando">git commit -m "Primer archivo del proyecto creado"</code></h4>
+          <p>Guarda oficialmente un "punto" en el historial con los archivos que preparaste con <code>git add</code>. El texto entre comillas después de <code>-m</code> es el mensaje del commit: debe describir brevemente qué cambió. Se ejecuta cada vez que terminas un avance que quieres guardar.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">9</div>
+        <div class="paso-body">
+          <h4><code class="comando">git push -u origin main</code></h4>
+          <p>Sube (<i>push</i>) los commits guardados localmente hacia GitHub, específicamente a la rama <b>main</b> del remoto llamado <b>origin</b>. El flag <code>-u</code> hace que, de ahora en adelante, con solo escribir <code>git push</code> (sin más detalles) alcance, porque ya quedó "vinculada" esa rama local con esa rama remota.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">10</div>
+        <div class="paso-body">
+          <h4><code class="comando">git checkout -b compa1</code></h4>
+          <p>Crea una <b>rama nueva</b> llamada <b>compa1</b> y se cambia automáticamente hacia ella. Una rama es como una "copia paralela" del proyecto donde puedes hacer cambios sin afectar la rama main, útil para que cada integrante del equipo trabaje en su propia parte.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">11</div>
+        <div class="paso-body">
+          <h4><code class="comando">git add .</code> → <code class="comando">git commit -m "Se agrego mas texto"</code></h4>
+          <p>Se repite el mismo proceso de siempre: preparar los cambios y guardarlos como un nuevo commit, pero esta vez dentro de la rama <b>compa1</b>, no en main.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">12</div>
+        <div class="paso-body">
+          <h4><code class="comando">git push -u origin compa1</code></h4>
+          <p>Sube esta nueva rama a GitHub por primera vez. Como es una rama que todavía no existe en el remoto, se necesita el <code>-u</code> para crearla allá y vincularla. Después de esto, GitHub va a mostrar tanto la rama <b>main</b> como la rama <b>compa1</b>, y desde la página web se puede hacer un <b>Pull Request</b> para unir los cambios de compa1 hacia main cuando estén listos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIT EQUIPO -->
+    <section class="topic" id="git-equipo">
+      <div class="topic-head"><span class="topic-num">08</span><h3>Trabajar en equipo con git clone</h3></div>
+      <div class="defbox">
+        <p>Esto es para la persona <b>compañera de equipo</b> que NO creó el repositorio original, sino que se va a unir a uno que ya existe en GitHub.</p>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-body">
+          <h4>Crear una carpeta vacía</h4>
+          <p>En tu computadora, crea una carpeta nueva y vacía donde quieres que quede el proyecto. No es necesario darle el mismo nombre del repositorio, git clone se va a encargar de eso.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-body">
+          <h4>Abrir Git Bash en esa carpeta</h4>
+          <p>Igual que antes: clic derecho dentro de la carpeta vacía → <b>"Git Bash Here"</b>.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-body">
+          <h4><code class="comando">git clone https://github.com/Anddy-Prendas-Matarrita/Tuto20262.git</code></h4>
+          <p>Descarga una copia completa del repositorio (con todo su historial y sus ramas) desde GitHub hacia tu computadora. Va a crear automáticamente una carpeta con el nombre del repositorio dentro de donde estés parado.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div class="paso-body">
+          <h4>Abrir Git Bash dentro de la carpeta clonada</h4>
+          <p>Entra a la carpeta que se acaba de crear (por ejemplo, <b>Tuto20262</b>) y abre Git Bash ahí adentro, para que los comandos siguientes trabajen sobre el repositorio correcto.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">5</div>
+        <div class="paso-body">
+          <h4><code class="comando">git checkout -b compa2</code></h4>
+          <p>Crea tu propia rama de trabajo, en este caso <b>compa2</b>, para que tus cambios no se mezclen directamente con los del compañero ni con main.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">6</div>
+        <div class="paso-body">
+          <h4>Hacer tus cambios en el código</h4>
+          <p>Edita, agrega o borra archivos del proyecto normalmente, con tu editor de código o IDE, exactamente igual que en cualquier proyecto.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">7</div>
+        <div class="paso-body">
+          <h4><code class="comando">git add .</code></h4>
+          <p>Prepara todos los archivos que modificaste o agregaste, para incluirlos en el próximo commit.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">8</div>
+        <div class="paso-body">
+          <h4><code class="comando">git commit -m "mensaje describiendo el cambio"</code></h4>
+          <p>Guarda ese avance en el historial local, con un mensaje claro que describa qué se hizo.</p>
+        </div>
+      </div>
+
+      <div class="paso">
+        <div class="paso-num">9</div>
+        <div class="paso-body">
+          <h4><code class="comando">git push -u origin compa2</code></h4>
+          <p>Sube tu rama <b>compa2</b> a GitHub por primera vez, creándola en el repositorio remoto. De ahí en adelante, un simple <code>git push</code> es suficiente para subir nuevos cambios en esa misma rama.</p>
+        </div>
+      </div>
+
+      <div class="notas">
+        <div class="nota"><div class="h">buena práctica</div><p>Cada integrante trabaja en su propia rama (compa1, compa2...) y luego se unen los cambios hacia main mediante un Pull Request en GitHub.</p></div>
+        <div class="nota"><div class="h">git pull</div><p>Antes de empezar a trabajar cada día, es buena idea ejecutar git pull para traer los cambios más recientes del remoto.</p></div>
+      </div>
+    </section>
+
+    <!-- ARREGLOS -->
+    <section class="topic" id="arreglos">
+      <div class="topic-head"><span class="topic-num">09</span><h3>Arreglos (arrays de una dimensión)</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarlo cuando...</div>
+        <p>Necesitas guardar <b>varios datos del mismo tipo</b>, en orden, bajo un solo nombre (por ejemplo, las notas de 30 estudiantes), en vez de crear una variable distinta para cada uno.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">estructura: tipo nombre[tamaño];</div>
+        <pre><code><span class="kw">int</span> notas[5];                       <span class="cm">// arreglo vacío de 5 espacios</span>
+<span class="kw">int</span> edades[4] = {15, 16, 17, 18};   <span class="cm">// arreglo con valores iniciales</span>
+<span class="kw">string</span> nombres[3] = {<span class="str">"Ana"</span>, <span class="str">"Luis"</span>, <span class="str">"Eva"</span>};</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">índice</div><p>Cada posición se accede con [i], empezando siempre en 0, hasta tamaño-1.</p></div>
+        <div class="nota"><div class="h">tamaño fijo</div><p>Una vez declarado, el arreglo no puede crecer ni achicarse en tamaño.</p></div>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">recorrer un arreglo con for</div>
+        <pre><code><span class="kw">const</span> <span class="kw">int</span> TAM = 5;
+<span class="kw">int</span> notas[TAM];
+
+<span class="cm">// llenarlo</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = 0; i < TAM; i++) {
+    cout << <span class="str">"Ingrese la nota "</span> << (i + 1) << <span class="str">": "</span>;
+    cin >> notas[i];
+}
+
+<span class="cm">// recorrerlo para sumar</span>
+<span class="kw">int</span> suma = 0;
+<span class="kw">for</span> (<span class="kw">int</span> i = 0; i < TAM; i++) {
+    suma += notas[i];
+}
+cout << <span class="str">"Promedio: "</span> << (<span class="kw">float</span>)suma / TAM;</code></pre>
+      </div>
+    </section>
+
+    <!-- MATRICES -->
+    <section class="topic" id="matrices">
+      <div class="topic-head"><span class="topic-num">10</span><h3>Matrices (arreglos de dos dimensiones)</h3></div>
+      <div class="cuando">
+        <div class="label">Pensar en usarla cuando...</div>
+        <p>Necesitas organizar datos en <b>filas y columnas</b>, como una tabla: por ejemplo, las notas de varios estudiantes en varias materias, o un tablero de juego.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">estructura: tipo nombre[filas][columnas];</div>
+        <pre><code><span class="kw">int</span> tablero[3][3];  <span class="cm">// 3 filas, 3 columnas</span>
+
+<span class="kw">int</span> matriz[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};</code></pre>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">recorrer una matriz con for anidados</div>
+        <pre><code><span class="kw">const</span> <span class="kw">int</span> FILAS = 3, COLUMNAS = 3;
+<span class="kw">int</span> matriz[FILAS][COLUMNAS];
+
+<span class="cm">// llenarla</span>
+<span class="kw">for</span> (<span class="kw">int</span> f = 0; f < FILAS; f++) {
+    <span class="kw">for</span> (<span class="kw">int</span> c = 0; c < COLUMNAS; c++) {
+        cout << <span class="str">"Valor ["</span> << f << <span class="str">"]["</span> << c << <span class="str">"]: "</span>;
+        cin >> matriz[f][c];
+    }
+}
+
+<span class="cm">// mostrarla como tabla</span>
+<span class="kw">for</span> (<span class="kw">int</span> f = 0; f < FILAS; f++) {
+    <span class="kw">for</span> (<span class="kw">int</span> c = 0; c < COLUMNAS; c++) {
+        cout << matriz[f][c] << <span class="str">"\t"</span>;
+    }
+    cout << endl; <span class="cm">// salto de línea al terminar cada fila</span>
+}</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">primer índice</div><p>[f] representa la fila en la que estás.</p></div>
+        <div class="nota"><div class="h">segundo índice</div><p>[c] representa la columna dentro de esa fila.</p></div>
+        <div class="nota"><div class="h">ciclo anidado</div><p>El ciclo de afuera mueve la fila, el de adentro recorre cada columna de esa fila.</p></div>
+      </div>
+    </section>
+
+    <!-- EXCEPCIONES -->
+    <section class="topic" id="excepciones">
+      <div class="topic-head"><span class="topic-num">11</span><h3>Manejo de excepciones</h3></div>
+      <div class="defbox">
+        <p>Una <b>excepción</b> es un error que ocurre <b>durante la ejecución</b> del programa (no un error de sintaxis), como intentar acceder a una posición de un arreglo que no existe, o convertir texto que no es un número. Cuando esto pasa, el programa "lanza" (<i>throw</i>) la excepción y, si nadie la atrapa, el programa se detiene abruptamente.</p>
+        <p>El <b>manejo de excepciones</b> sirve para <b>anticipar</b> esos errores y decirle al programa qué hacer en vez de dejar que se cierre de golpe, mostrando un mensaje claro y permitiendo que el programa continúe.</p>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">librería necesaria y estructura básica</div>
+        <pre><code><span class="kw">#include</span> <span class="str">&lt;stdexcept&gt;</span>
+
+<span class="kw">try</span> {
+    <span class="cm">// código que podría lanzar un error</span>
+} <span class="kw">catch</span> (<span class="kw">const</span> <span class="kw">exception</span>& e) {
+    cout << <span class="str">"Ocurrió un error: "</span> << e.what() << endl;
+}</code></pre>
+      </div>
+
+      <table class="funcion-tabla">
+        <tr><th>Tipo de excepción</th><th>Cuándo se usa</th></tr>
+        <tr><td><code>out_of_range</code></td><td>Cuando se accede a una posición que no existe, por ejemplo con <code>.at(i)</code> en un string o un vector fuera de rango.</td></tr>
+        <tr><td><code>invalid_argument</code></td><td>Cuando se le pasa un dato con el formato incorrecto a una función, por ejemplo convertir <code>"hola"</code> con <code>stoi()</code>.</td></tr>
+        <tr><td><code>runtime_error</code></td><td>Para errores generales que solo se pueden detectar mientras el programa corre, y no encajan en los anteriores; también se usa para excepciones personalizadas que lanza uno mismo con <code>throw</code>.</td></tr>
+      </table>
+
+      <div class="codeblock">
+        <div class="cb-head">ejemplo con out_of_range (string .at)</div>
+        <pre><code><span class="kw">string</span> palabra = <span class="str">"Hola"</span>;
+<span class="kw">try</span> {
+    cout << palabra.at(10); <span class="cm">// esa posición no existe</span>
+} <span class="kw">catch</span> (<span class="kw">const</span> out_of_range& e) {
+    cout << <span class="str">"Posición fuera de rango: "</span> << e.what();
+}</code></pre>
+      </div>
+
+      <div class="codeblock">
+        <div class="cb-head">ejemplo con invalid_argument (conversión de texto)</div>
+        <pre><code><span class="kw">string</span> texto;
+cout << <span class="str">"Ingrese un número: "</span>;
+cin >> texto;
+
+<span class="kw">try</span> {
+    <span class="kw">int</span> numero = stoi(texto);
+    cout << <span class="str">"El número es: "</span> << numero;
+} <span class="kw">catch</span> (<span class="kw">const</span> invalid_argument& e) {
+    cout << <span class="str">"Eso no es un número válido"</span>;
+}</code></pre>
+      </div>
+
+      <div class="codeblock">
+        <div class="cb-head">ejemplo lanzando una excepción propia con throw</div>
+        <pre><code><span class="kw">double</span> dividir(<span class="kw">double</span> a, <span class="kw">double</span> b) {
+    <span class="kw">if</span> (b == 0) {
+        <span class="kw">throw</span> runtime_error(<span class="str">"No se puede dividir entre cero"</span>);
+    }
+    <span class="kw">return</span> a / b;
+}
+
+<span class="cm">// dentro de main():</span>
+<span class="kw">try</span> {
+    <span class="kw">double</span> resultado = dividir(10, 0);
+    cout << resultado;
+} <span class="kw">catch</span> (<span class="kw">const</span> runtime_error& e) {
+    cout << <span class="str">"Error: "</span> << e.what();
+}</code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">try</div><p>Bloque donde colocas el código que podría fallar.</p></div>
+        <div class="nota"><div class="h">catch</div><p>Bloque que se ejecuta solo si ocurrió el error indicado dentro del try.</p></div>
+        <div class="nota"><div class="h">e.what()</div><p>Devuelve el mensaje de texto que describe el error.</p></div>
+        <div class="nota"><div class="h">throw</div><p>Se usa dentro de una función para "lanzar" manualmente una excepción cuando detectas una situación inválida.</p></div>
+      </div>
+    </section>
+
+    <!-- PUNTEROS -->
+    <section class="topic" id="punteros">
+      <div class="topic-head"><span class="topic-num">12</span><h3>Punteros</h3></div>
+      <div class="defbox">
+        <p>Un <b>puntero</b> es una variable que, en vez de guardar un dato directamente, guarda la <b>dirección de memoria</b> donde está guardado ese dato. Es como guardar la "ubicación" de una variable en vez de la variable misma.</p>
+      </div>
+      <div class="cuando">
+        <div class="label">Pensar en usarlo cuando...</div>
+        <p>Necesitas que una función modifique directamente una variable original, trabajar de forma eficiente con arreglos grandes, o manejar memoria de forma dinámica.</p>
+      </div>
+      <table class="funcion-tabla">
+        <tr><th>Operador</th><th>Qué hace</th></tr>
+        <tr><td><code>&amp;</code></td><td>"Dirección de": devuelve la dirección de memoria de una variable.</td></tr>
+        <tr><td><code>*</code></td><td>Al declarar: indica que la variable es un puntero. Al usarlo después: "desreferencia", es decir, accede al valor guardado en esa dirección.</td></tr>
+      </table>
+      <div class="codeblock">
+        <div class="cb-head">declaración básica</div>
+        <pre><code><span class="kw">int</span> edad = 17;
+<span class="kw">int</span>* ptrEdad = &edad; <span class="cm">// ptrEdad guarda la dirección de "edad"</span>
+
+cout << edad;       <span class="cm">// 17 (el valor)</span>
+cout << &edad;       <span class="cm">// dirección de memoria, ej: 0x61fe14</span>
+cout << ptrEdad;     <span class="cm">// la misma dirección que &edad</span>
+cout << *ptrEdad;    <span class="cm">// 17 (el valor al que apunta)</span>
+
+*ptrEdad = 18;       <span class="cm">// modifica "edad" a través del puntero</span>
+cout << edad;        <span class="cm">// 18</span></code></pre>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">puntero recorriendo un arreglo</div>
+        <pre><code><span class="kw">int</span> notas[5] = {80, 90, 70, 100, 85};
+<span class="kw">int</span>* ptr = notas; <span class="cm">// el nombre de un arreglo YA es la dirección del primer elemento</span>
+
+<span class="kw">for</span> (<span class="kw">int</span> i = 0; i < 5; i++) {
+    cout << *(ptr + i) << <span class="str">" "</span>; <span class="cm">// equivalente a notas[i]</span>
+}</code></pre>
+      </div>
+      <div class="codeblock">
+        <div class="cb-head">puntero como parámetro de función (modificar el original)</div>
+        <pre><code><span class="kw">void</span> duplicar(<span class="kw">int</span>* numero) {
+    *numero = *numero * 2;
+}
+
+<span class="cm">// dentro de main():</span>
+<span class="kw">int</span> valor = 5;
+duplicar(&valor);
+cout << valor; <span class="cm">// 10</span></code></pre>
+      </div>
+      <div class="notas">
+        <div class="nota"><div class="h">nullptr</div><p>Valor que indica que un puntero no apunta a ninguna dirección válida todavía.</p></div>
+        <div class="nota"><div class="h">arreglo = puntero</div><p>El nombre de un arreglo se comporta como un puntero a su primer elemento.</p></div>
+      </div>
+    </section>
+
+    <!-- EJERCICIOS -->
+    <section class="topic" id="ejercicios">
+      <div class="topic-head"><span class="topic-num">13</span><h3>25 ejercicios de práctica</h3></div>
+      <p style="color:var(--muted); font-size:14.5px; max-width:720px; margin-bottom:8px;">Ordenados de más básicos a más complejos. Combinan strings, Git, arreglos, matrices, excepciones y punteros con las estructuras básicas ya vistas (condicionales, ciclos y funciones).</p>
+
+      <div class="nivel-label">Nivel básico</div>
+      <ol class="ejercicios">
+        <li class="ejercicio"><span>Pedir el nombre completo del usuario con getline() (recordando el cin.ignore si antes usaste cin >>) y mostrar un saludo.<span class="etiqueta">string</span></span></li>
+        <li class="ejercicio"><span>Pedir una palabra y mostrarla completa en mayúsculas usando toupper letra por letra.<span class="etiqueta">string</span></span></li>
+        <li class="ejercicio"><span>Pedir un correo electrónico y usar find() para verificar si contiene el símbolo "@"; si no lo contiene, mostrar un mensaje de error.<span class="etiqueta">string</span></span></li>
+        <li class="ejercicio"><span>Declarar un arreglo de 5 enteros, llenarlo pidiendo cada valor al usuario, y luego mostrar todos sus valores recorriéndolo con un for.<span class="etiqueta">arreglos</span></span></li>
+        <li class="ejercicio"><span>Pedir 6 números a un arreglo y calcular la suma y el promedio de todos ellos.<span class="etiqueta">arreglos</span></span></li>
+        <li class="ejercicio"><span>Pedir un número entero como texto (string) e intentar convertirlo con stoi() dentro de un try/catch, mostrando "Entrada inválida" si el usuario escribió letras (invalid_argument).<span class="etiqueta">excepciones</span></span></li>
+      </ol>
+
+      <div class="nivel-label">Nivel intermedio</div>
+      <ol class="ejercicios" start="7">
+        <li class="ejercicio"><span>Pedir dos strings y compararlos con ==, mostrando si son exactamente iguales o distintos, sin importar mayúsculas o minúsculas (convertir ambos con tolower antes de comparar).<span class="etiqueta">string</span></span></li>
+        <li class="ejercicio"><span>Pedir un arreglo de 5 nombres (string) y buscar, usando un ciclo, si un nombre ingresado por el usuario está dentro del arreglo.<span class="etiqueta">arreglos + string</span></span></li>
+        <li class="ejercicio"><span>Declarar una matriz de 3x3, llenarla pidiendo cada valor, y mostrarla en pantalla con formato de tabla (filas y columnas).<span class="etiqueta">matrices</span></span></li>
+        <li class="ejercicio"><span>Usando una matriz de 3x3 de números, calcular la suma de todos sus elementos y también la suma de cada fila por separado.<span class="etiqueta">matrices</span></span></li>
+        <li class="ejercicio"><span>Pedir al usuario una posición (fila y columna) de una matriz de 4x4 ya definida, y usar try/catch con out_of_range para avisar si la posición no existe (validar tú mismo el rango y lanzar la excepción con throw si está fuera).<span class="etiqueta">excepciones + matrices</span></span></li>
+        <li class="ejercicio"><span>Crear una función que reciba un arreglo de enteros y su tamaño, y devuelva el valor más alto encontrado.<span class="etiqueta">arreglos + funciones</span></span></li>
+        <li class="ejercicio"><span>Crear un archivo de práctica, inicializarlo como repositorio local con git init, conectarlo a un repositorio de GitHub con git remote add origin, y subir el primer commit siguiendo el orden: add, commit, push.<span class="etiqueta">git</span></span></li>
+        <li class="ejercicio"><span>Pedir al usuario un dividendo y un divisor (tipo float), y usar throw junto con try/catch para lanzar una excepción invalid_argument que evite la división entre cero, mostrando el mensaje de error con e.what() si el divisor es 0, o el resultado de la división en caso contrario.<span class="etiqueta">excepciones</span></span></li>
+        <li class="ejercicio"><span>Declarar una variable entera y un puntero que apunte a ella; usando el puntero (no la variable original), cambiar su valor y luego mostrar la variable original para comprobar el cambio.<span class="etiqueta">punteros</span></span></li>
+      </ol>
+
+      <div class="nivel-label">Nivel avanzado</div>
+      <ol class="ejercicios" start="16">
+        <li class="ejercicio"><span>Crear una función convertirTexto(string texto) que use stoi() dentro de un try/catch y devuelva el número si es válido, o lance ella misma una excepción runtime_error con un mensaje personalizado si el texto está vacío (usar .empty()).<span class="etiqueta">excepciones + string</span></span></li>
+        <li class="ejercicio"><span>Pedir una palabra al usuario y, usando un puntero que recorra sus caracteres (con substr y at), verificar si es un palíndromo.<span class="etiqueta">string + punteros</span></span></li>
+        <li class="ejercicio"><span>Declarar un arreglo de 10 enteros y un puntero que apunte al primer elemento; recorrer todo el arreglo usando únicamente aritmética de punteros (*(ptr + i)), sin usar corchetes [].<span class="etiqueta">punteros + arreglos</span></span></li>
+        <li class="ejercicio"><span>Crear una función void intercambiar(int* a, int* b) que reciba dos punteros y cambie el valor de las variables originales entre sí.<span class="etiqueta">punteros + funciones</span></span></li>
+        <li class="ejercicio"><span>Pedir una matriz de 3x3 de notas y, con un ciclo, encontrar la posición (fila y columna) donde está la nota más alta.<span class="etiqueta">matrices</span></span></li>
+        <li class="ejercicio"><span>Crear una función double promedioSeguro(int arreglo[], int tamano) que lance una excepción invalid_argument si el tamaño es 0 o negativo (para evitar dividir entre cero), y que se llame dentro de un try/catch en main().<span class="etiqueta">excepciones + arreglos + funciones</span></span></li>
+        <li class="ejercicio"><span>Simular un sistema de login: guardar un arreglo de usuarios (string) y otro de claves (string) en paralelo; pedir usuario y clave, y usar .at() dentro de un try/catch para atrapar out_of_range si el usuario ingresa una posición de arreglo inválida al buscar por índice.<span class="etiqueta">excepciones + arreglos + string</span></span></li>
+        <li class="ejercicio"><span>Crear un mini sistema de inventario con una matriz de strings de 5x2 (nombre del producto y cantidad como texto), donde se use stoi() dentro de try/catch para convertir la cantidad, y luego mostrar el inventario completo recorriendo la matriz.<span class="etiqueta">matrices + excepciones + string</span></span></li>
+        <li class="ejercicio"><span>Practicar trabajo en equipo real: una persona crea el repositorio (git init, remote add, branch -M main, add, commit, push) y la otra lo clona con git clone, crea su propia rama con checkout -b, hace un cambio, y hace push de su rama.<span class="etiqueta">git en equipo</span></span></li>
+        <li class="ejercicio"><span>Construir un programa que combine todo: reciba una matriz de calificaciones (double) de tamaño NxM ingresada por el usuario, valide con excepciones que cada nota esté entre 0 y 100 (lanzando out_of_range si no), calcule el promedio de cada fila usando un puntero para recorrer temporalmente cada fila, y muestre el nombre (string, leído con getline) del estudiante con mejor promedio.<span class="etiqueta">todo combinado</span></span></li>
+      </ol>
+    </section>
+
+    <footer>Fundamentos de Informática — Programación 1 — Tutor: Andy Prendas Matarrita</footer>
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.topic');
+  const map = {};
+  links.forEach(l => map[l.getAttribute('href').slice(1)] = l);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = map[entry.target.id];
+      if (!link) return;
+      if (entry.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
